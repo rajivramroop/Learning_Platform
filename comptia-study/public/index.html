@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CompTIA Study Hub — Network+ &amp; Security+</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav class="topnav" id="topnav">
+  <div class="logo"><span class="n">NET+</span> / <span class="s">SEC+</span> STUDY HUB</div>
+  <ul class="nav-links">
+    <li><a href="#learn" class="active">Learn</a></li>
+    <li><a href="#test">Test</a></li>
+    <li><a href="#flashcards">Flashcards</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<header class="hero" id="hero">
+  <div class="hero-grid"></div>
+  <h1>Master <span class="net">Network+</span><br>&amp; <span class="sec">Security+</span></h1>
+  <p>A complete, visual study guide covering every exam domain — plus quizzes and flashcards to test your knowledge before the real thing.</p>
+  <div class="hero-btns">
+    <a href="#learn" class="btn btn-net">📡 Network+ Study</a>
+    <a href="#learn" class="btn btn-sec" onclick="switchExam('sec')">🔐 Security+ Study</a>
+    <a href="#test" class="btn btn-outline">Take a Practice Exam</a>
+  </div>
+</header>
+
+<!-- ═══════════════════════════ LEARN SECTION ═══════════════════════════ -->
+<div class="section-divider"></div>
+
+<section class="section" id="learn">
+  <div class="section-title">📖 Learning Center</div>
+  <p class="section-sub">Select an exam to study its domains. Click any domain card to expand the full topic breakdown with visuals and key concepts.</p>
+
+  <div class="tab-bar">
+    <button class="tab-btn active-net" onclick="switchExam('net')">Network+ (N10-009)</button>
+    <button class="tab-btn" onclick="switchExam('sec')">Security+ (SY0-701)</button>
+  </div>
+
+  <!-- ════ NETWORK+ LEARNING ════ -->
+  <div class="tab-content active" id="learn-net">
+    <div class="domain-grid" id="net-domains"></div>
+    <div id="net-topic-panel" class="topic-panel"></div>
+  </div>
+
+  <!-- ════ SECURITY+ LEARNING ════ -->
+  <div class="tab-content" id="learn-sec">
+    <div class="domain-grid" id="sec-domains"></div>
+    <div id="sec-topic-panel" class="topic-panel"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ TEST SECTION ═══════════════════════════ -->
+<div class="section-divider"></div>
+
+<section class="section" id="test">
+  <div class="section-title">🧪 Practice Exams</div>
+  <p class="section-sub">Simulate real exam conditions. Pick your exam, answer questions, and get explanations for every answer.</p>
+
+  <div class="tab-bar">
+    <button class="tab-btn active-net" id="quiz-tab-net" onclick="startQuiz('net')">Network+ Exam</button>
+    <button class="tab-btn" id="quiz-tab-sec" onclick="startQuiz('sec')">Security+ Exam</button>
+  </div>
+
+  <div class="quiz-container" id="quiz-area">
+    <div style="text-align:center;padding:3rem;color:var(--text-dim);">Select an exam above to begin a practice test.</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ FLASHCARDS ═══════════════════════════ -->
+<div class="section-divider"></div>
+
+<section class="section" id="flashcards">
+  <div class="section-title">🃏 Flashcards</div>
+  <p class="section-sub">Flip through key terms and concepts. Click a card to reveal the answer.</p>
+
+  <div class="tab-bar">
+    <button class="tab-btn active-net" id="fc-tab-net" onclick="loadFlashcards('net')">Network+ Cards</button>
+    <button class="tab-btn" id="fc-tab-sec" onclick="loadFlashcards('sec')">Security+ Cards</button>
+  </div>
+
+  <div class="flashcard-area" id="fc-area">
+    <div class="flashcard" id="flashcard" onclick="flipCard()">
+      <div class="flashcard-face flashcard-front">
+        <div class="fc-label" id="fc-label">Network+</div>
+        <div class="fc-term" id="fc-term">Click a set above to start</div>
+      </div>
+      <div class="flashcard-face flashcard-back">
+        <div id="fc-def">Select Network+ or Security+ cards to begin studying.</div>
+      </div>
+    </div>
+    <div class="fc-nav">
+      <button onclick="prevCard()">← Previous</button>
+      <span id="fc-counter" style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:var(--text-dim);padding:0.6rem 0;">0 / 0</span>
+      <button onclick="nextCard()">Next →</button>
+    </div>
+  </div>
+</section>
+
+<div style="text-align:center;padding:3rem;color:var(--text-dim);font-size:0.8rem;">
+  CompTIA Study Hub — Not affiliated with CompTIA Inc. For educational purposes.
+</div>
+
+<script src="/js/data.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
